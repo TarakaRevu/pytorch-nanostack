@@ -15,6 +15,6 @@ NB_MODULE(_nanostack_ext, m) {
             std::span<const float> view(arr.data(), arr.size());
             return nanostack::sum_buffer(view);
         },
-        nb::arg("data"),
+        nb::arg("data").noconvert(),
         "Sum all elements of a contiguous float32 CPU buffer.");
 }
