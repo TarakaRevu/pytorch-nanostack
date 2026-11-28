@@ -26,7 +26,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install scikit-build-core nanobind pytest numpy
-          pip install torch==2.15.0 --index-url https://pytorch.org
+          INDEX_URL="https://download.pytorch.org"
+          pip install torch==2.15.0 --index-url "${INDEX_URL}/whl/cpu"
+
 
       - name: Configure and build C++ tests
         run: |
